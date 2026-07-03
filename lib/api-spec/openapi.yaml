@@ -24,6 +24,14 @@ tags:
     description: Product review operations
   - name: dashboard
     description: Admin dashboard operations
+  - name: wishlist
+    description: Wishlist operations
+  - name: deals
+    description: Flash deals operations
+  - name: coupons
+    description: Coupon operations
+  - name: payment
+    description: Payment processing operations
 
 paths:
   /healthz:
@@ -66,6 +74,26 @@ paths:
           schema:
             type: integer
         - name: sort
+          in: query
+          schema:
+            type: string
+        - name: min_price
+          in: query
+          schema:
+            type: number
+        - name: max_price
+          in: query
+          schema:
+            type: number
+        - name: min_rating
+          in: query
+          schema:
+            type: number
+        - name: on_sale
+          in: query
+          schema:
+            type: string
+        - name: brand
           in: query
           schema:
             type: string
@@ -395,6 +423,170 @@ paths:
         "404":
           description: Not found
 
+  /orders/{id}/tracking:
+    get:
+      operationId: getOrderTracking
+      tags: [orders]
+      summary: Get order tracking timeline
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order tracking info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderTracking"
+
+  /wishlist:
+    get:
+      operationId: getWishlist
+      tags: [wishlist]
+      summary: Get wishlist items for a session
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Wishlist products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: addToWishlist
+      tags: [wishlist]
+      summary: Add a product to wishlist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishlistInput"
+      responses:
+        "201":
+          description: Updated wishlist
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /wishlist/{productId}:
+    delete:
+      operationId: removeFromWishlist
+      tags: [wishlist]
+      summary: Remove a product from wishlist
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: session_id
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated wishlist
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /deals:
+    get:
+      operationId: listDeals
+      tags: [deals]
+      summary: Get active flash deals
+      responses:
+        "200":
+          description: Flash deal products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DealProduct"
+
+  /products/search-suggestions:
+    get:
+      operationId: getSearchSuggestions
+      tags: [products]
+      summary: Get search autocomplete suggestions
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Search suggestions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SearchSuggestion"
+
+  /coupons/validate:
+    post:
+      operationId: validateCoupon
+      tags: [coupons]
+      summary: Validate a coupon code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CouponValidateInput"
+      responses:
+        "200":
+          description: Valid coupon with discount amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CouponResult"
+        "400":
+          description: Invalid coupon
+        "404":
+          description: Coupon not found
+
+  /payment/process:
+    post:
+      operationId: processPayment
+      tags: [payment]
+      summary: Process payment for an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentInput"
+      responses:
+        "200":
+          description: Payment result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResult"
+        "402":
+          description: Payment declined
+
   /auth/register:
     post:
       operationId: register
@@ -487,22 +679,46 @@ components:
           type: string
         price:
           type: number
+        original_price:
+          type: ["number", "null"]
+        discount_percent:
+          type: number
         category_id:
           type: ["integer", "null"]
         category:
           $ref: "#/components/schemas/Category"
         image_url:
           type: string
+        images:
+          type: array
+          items:
+            type: string
         stock:
           type: integer
         featured:
-          type: integer
+          type: boolean
         rating:
           type: number
         review_count:
           type: integer
+        brand:
+          type: string
+        sizes:
+          type: array
+          items:
+            type: string
+        colors:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
         created_at:
           type: string
+        deal:
+          $ref: "#/components/schemas/Deal"
       required:
         - id
         - name
@@ -670,6 +886,24 @@ components:
       properties:
         id:
           type: integer
+        payment_method:
+          type: string
+        payment_status:
+          type: string
+        tracking_number:
+          type: ["string", "null"]
+        estimated_delivery:
+          type: ["string", "null"]
+        discount:
+          type: number
+        coupon_code:
+          type: ["string", "null"]
+        tracking_steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrackingStep"
+        _placeholder:
+          type: integer
         session_id:
           type: string
         status:
@@ -744,6 +978,161 @@ components:
         - shipping_postal_code
         - shipping_country
 
+    Deal:
+      type: object
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        badge:
+          type: string
+        ends_at:
+          type: string
+
+    DealProduct:
+      allOf:
+        - $ref: "#/components/schemas/Product"
+        - type: object
+          properties:
+            deal:
+              $ref: "#/components/schemas/Deal"
+
+    SearchSuggestion:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        image_url:
+          type: string
+        price:
+          type: number
+      required:
+        - id
+        - name
+        - price
+
+    WishlistInput:
+      type: object
+      properties:
+        session_id:
+          type: string
+        product_id:
+          type: integer
+      required:
+        - session_id
+        - product_id
+
+    CouponValidateInput:
+      type: object
+      properties:
+        code:
+          type: string
+        subtotal:
+          type: number
+      required:
+        - code
+        - subtotal
+
+    CouponResult:
+      type: object
+      properties:
+        code:
+          type: string
+        description:
+          type: string
+        discount_type:
+          type: string
+        discount_value:
+          type: number
+        discount:
+          type: number
+        final_total:
+          type: number
+      required:
+        - code
+        - discount
+        - final_total
+
+    PaymentInput:
+      type: object
+      properties:
+        order_id:
+          type: integer
+        payment_method:
+          type: string
+          enum: [card, upi, netbanking, cod, wallet]
+        card_number:
+          type: string
+        expiry:
+          type: string
+        cvv:
+          type: string
+        name_on_card:
+          type: string
+        upi_id:
+          type: string
+        bank_code:
+          type: string
+      required:
+        - order_id
+        - payment_method
+
+    PaymentResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        reference:
+          type: string
+        message:
+          type: string
+        order:
+          $ref: "#/components/schemas/Order"
+      required:
+        - success
+        - reference
+        - message
+        - order
+
+    TrackingStep:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        icon:
+          type: string
+        completed:
+          type: boolean
+        active:
+          type: boolean
+        date:
+          type: ["string", "null"]
+
+    OrderTracking:
+      type: object
+      properties:
+        order_id:
+          type: integer
+        status:
+          type: string
+        tracking_number:
+          type: ["string", "null"]
+        estimated_delivery:
+          type: ["string", "null"]
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrackingStep"
+      required:
+        - order_id
+        - status
+        - steps
+
     Review:
       type: object
       properties:
@@ -757,6 +1146,10 @@ components:
           type: integer
         comment:
           type: string
+        verified:
+          type: boolean
+        helpful_count:
+          type: integer
         created_at:
           type: string
       required:

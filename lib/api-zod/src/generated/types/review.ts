@@ -12,5 +12,7 @@ export interface Review {
   user_name: string;
   rating: number;
   comment?: string;
+  verified?: boolean;
+  helpful_count?: number;
   created_at: string;
 }

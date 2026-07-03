@@ -1,13 +1,13 @@
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useListOrders, getListOrdersQueryKey } from "@workspace/api-client-react";
-import { getSessionId } from "@/lib/session";
+import { useSession } from "@/context/SessionContext";
 import { formatPrice } from "@/lib/utils";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export default function Orders() {
-  const sessionId = getSessionId();
+  const sessionId = useSession();
   
   const { data: orders, isLoading } = useListOrders(
     { session_id: sessionId },

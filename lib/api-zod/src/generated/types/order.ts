@@ -6,9 +6,21 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { OrderItem } from './orderItem';
+import type { TrackingStep } from './trackingStep';
 
 export interface Order {
   id: number;
+  payment_method?: string;
+  payment_status?: string;
+  /** @nullable */
+  tracking_number?: string | null;
+  /** @nullable */
+  estimated_delivery?: string | null;
+  discount?: number;
+  /** @nullable */
+  coupon_code?: string | null;
+  tracking_steps?: TrackingStep[];
+  _placeholder?: number;
   session_id?: string;
   status: string;
   total: number;

@@ -18,20 +18,36 @@ export interface Category {
   product_count?: number;
 }
 
+export interface Deal {
+  id?: number;
+  label?: string;
+  badge?: string;
+  ends_at?: string;
+}
+
 export interface Product {
   id: number;
   name: string;
   description?: string;
   price: number;
   /** @nullable */
+  original_price?: number | null;
+  discount_percent?: number;
+  /** @nullable */
   category_id?: number | null;
   category?: Category;
   image_url?: string;
+  images?: string[];
   stock: number;
-  featured?: number;
+  featured?: boolean;
   rating?: number;
   review_count?: number;
+  brand?: string;
+  sizes?: string[];
+  colors?: string[];
+  tags?: string[];
   created_at?: string;
+  deal?: Deal;
 }
 
 export interface ProductList {
@@ -96,6 +112,16 @@ export interface CartItemUpdate {
   session_id?: string;
 }
 
+export interface TrackingStep {
+  key?: string;
+  label?: string;
+  icon?: string;
+  completed?: boolean;
+  active?: boolean;
+  /** @nullable */
+  date?: string | null;
+}
+
 export interface OrderItem {
   id: number;
   product_id: number;
@@ -107,6 +133,17 @@ export interface OrderItem {
 
 export interface Order {
   id: number;
+  payment_method?: string;
+  payment_status?: string;
+  /** @nullable */
+  tracking_number?: string | null;
+  /** @nullable */
+  estimated_delivery?: string | null;
+  discount?: number;
+  /** @nullable */
+  coupon_code?: string | null;
+  tracking_steps?: TrackingStep[];
+  _placeholder?: number;
   session_id?: string;
   status: string;
   total: number;
@@ -128,12 +165,83 @@ export interface OrderInput {
   shipping_country: string;
 }
 
+export type DealProduct = Product & {
+  deal?: Deal;
+};
+
+export interface SearchSuggestion {
+  id: number;
+  name: string;
+  image_url?: string;
+  price: number;
+}
+
+export interface WishlistInput {
+  session_id: string;
+  product_id: number;
+}
+
+export interface CouponValidateInput {
+  code: string;
+  subtotal: number;
+}
+
+export interface CouponResult {
+  code: string;
+  description?: string;
+  discount_type?: string;
+  discount_value?: number;
+  discount: number;
+  final_total: number;
+}
+
+export type PaymentInputPaymentMethod = typeof PaymentInputPaymentMethod[keyof typeof PaymentInputPaymentMethod];
+
+
+export const PaymentInputPaymentMethod = {
+  card: 'card',
+  upi: 'upi',
+  netbanking: 'netbanking',
+  cod: 'cod',
+  wallet: 'wallet',
+} as const;
+
+export interface PaymentInput {
+  order_id: number;
+  payment_method: PaymentInputPaymentMethod;
+  card_number?: string;
+  expiry?: string;
+  cvv?: string;
+  name_on_card?: string;
+  upi_id?: string;
+  bank_code?: string;
+}
+
+export interface PaymentResult {
+  success: boolean;
+  reference: string;
+  message: string;
+  order: Order;
+}
+
+export interface OrderTracking {
+  order_id: number;
+  status: string;
+  /** @nullable */
+  tracking_number?: string | null;
+  /** @nullable */
+  estimated_delivery?: string | null;
+  steps: TrackingStep[];
+}
+
 export interface Review {
   id: number;
   product_id: number;
   user_name: string;
   rating: number;
   comment?: string;
+  verified?: boolean;
+  helpful_count?: number;
   created_at: string;
 }
 
@@ -183,6 +291,11 @@ featured?: string;
 page?: number;
 limit?: number;
 sort?: string;
+min_price?: number;
+max_price?: number;
+min_rating?: number;
+on_sale?: string;
+brand?: string;
 };
 
 export type GetCartParams = {
@@ -195,5 +308,17 @@ session_id?: string;
 
 export type ListOrdersParams = {
 session_id?: string;
+};
+
+export type GetWishlistParams = {
+session_id: string;
+};
+
+export type RemoveFromWishlistParams = {
+session_id?: string;
+};
+
+export type GetSearchSuggestionsParams = {
+q: string;
 };
 

@@ -25,7 +25,12 @@ export const ListProductsQueryParams = zod.object({
   "featured": zod.coerce.string().optional(),
   "page": zod.coerce.number().optional(),
   "limit": zod.coerce.number().optional(),
-  "sort": zod.coerce.string().optional()
+  "sort": zod.coerce.string().optional(),
+  "min_price": zod.coerce.number().optional(),
+  "max_price": zod.coerce.number().optional(),
+  "min_rating": zod.coerce.number().optional(),
+  "on_sale": zod.coerce.string().optional(),
+  "brand": zod.coerce.string().optional()
 })
 
 export const ListProductsResponse = zod.object({
@@ -34,6 +39,8 @@ export const ListProductsResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -44,11 +51,22 @@ export const ListProductsResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 })),
   "total": zod.number(),
   "page": zod.number(),
@@ -74,6 +92,8 @@ export const CreateProductResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -84,11 +104,22 @@ export const CreateProductResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 })
 
 
@@ -100,6 +131,8 @@ export const GetFeaturedProductsResponseItem = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -110,11 +143,22 @@ export const GetFeaturedProductsResponseItem = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 })
 export const GetFeaturedProductsResponse = zod.array(GetFeaturedProductsResponseItem)
 
@@ -131,6 +175,8 @@ export const GetProductResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -141,11 +187,22 @@ export const GetProductResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 })
 
 
@@ -171,6 +228,8 @@ export const UpdateProductResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -181,11 +240,22 @@ export const UpdateProductResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 })
 
 
@@ -212,6 +282,8 @@ export const ListProductReviewsResponseItem = zod.object({
   "user_name": zod.string(),
   "rating": zod.number(),
   "comment": zod.string().optional(),
+  "verified": zod.boolean().optional(),
+  "helpful_count": zod.number().optional(),
   "created_at": zod.string()
 })
 export const ListProductReviewsResponse = zod.array(ListProductReviewsResponseItem)
@@ -236,6 +308,8 @@ export const CreateReviewResponse = zod.object({
   "user_name": zod.string(),
   "rating": zod.number(),
   "comment": zod.string().optional(),
+  "verified": zod.boolean().optional(),
+  "helpful_count": zod.number().optional(),
   "created_at": zod.string()
 })
 
@@ -291,6 +365,8 @@ export const GetCartResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -301,11 +377,22 @@ export const GetCartResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 }).optional(),
   "quantity": zod.number(),
   "price": zod.number()
@@ -332,6 +419,8 @@ export const ClearCartResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -342,11 +431,22 @@ export const ClearCartResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 }).optional(),
   "quantity": zod.number(),
   "price": zod.number()
@@ -375,6 +475,8 @@ export const AddCartItemResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -385,11 +487,22 @@ export const AddCartItemResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 }).optional(),
   "quantity": zod.number(),
   "price": zod.number()
@@ -421,6 +534,8 @@ export const UpdateCartItemResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -431,11 +546,22 @@ export const UpdateCartItemResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 }).optional(),
   "quantity": zod.number(),
   "price": zod.number()
@@ -462,6 +588,8 @@ export const RemoveCartItemResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -472,11 +600,22 @@ export const RemoveCartItemResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 }).optional(),
   "quantity": zod.number(),
   "price": zod.number()
@@ -495,6 +634,21 @@ export const ListOrdersQueryParams = zod.object({
 
 export const ListOrdersResponseItem = zod.object({
   "id": zod.number(),
+  "payment_method": zod.string().optional(),
+  "payment_status": zod.string().optional(),
+  "tracking_number": zod.string().nullish(),
+  "estimated_delivery": zod.string().nullish(),
+  "discount": zod.number().optional(),
+  "coupon_code": zod.string().nullish(),
+  "tracking_steps": zod.array(zod.object({
+  "key": zod.string().optional(),
+  "label": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "completed": zod.boolean().optional(),
+  "active": zod.boolean().optional(),
+  "date": zod.string().nullish()
+})).optional(),
+  "_placeholder": zod.number().optional(),
   "session_id": zod.string().optional(),
   "status": zod.string(),
   "total": zod.number(),
@@ -530,6 +684,21 @@ export const CreateOrderBody = zod.object({
 
 export const CreateOrderResponse = zod.object({
   "id": zod.number(),
+  "payment_method": zod.string().optional(),
+  "payment_status": zod.string().optional(),
+  "tracking_number": zod.string().nullish(),
+  "estimated_delivery": zod.string().nullish(),
+  "discount": zod.number().optional(),
+  "coupon_code": zod.string().nullish(),
+  "tracking_steps": zod.array(zod.object({
+  "key": zod.string().optional(),
+  "label": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "completed": zod.boolean().optional(),
+  "active": zod.boolean().optional(),
+  "date": zod.string().nullish()
+})).optional(),
+  "_placeholder": zod.number().optional(),
   "session_id": zod.string().optional(),
   "status": zod.string(),
   "total": zod.number(),
@@ -559,6 +728,21 @@ export const GetOrderParams = zod.object({
 
 export const GetOrderResponse = zod.object({
   "id": zod.number(),
+  "payment_method": zod.string().optional(),
+  "payment_status": zod.string().optional(),
+  "tracking_number": zod.string().nullish(),
+  "estimated_delivery": zod.string().nullish(),
+  "discount": zod.number().optional(),
+  "coupon_code": zod.string().nullish(),
+  "tracking_steps": zod.array(zod.object({
+  "key": zod.string().optional(),
+  "label": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "completed": zod.boolean().optional(),
+  "active": zod.boolean().optional(),
+  "date": zod.string().nullish()
+})).optional(),
+  "_placeholder": zod.number().optional(),
   "session_id": zod.string().optional(),
   "status": zod.string(),
   "total": zod.number(),
@@ -576,6 +760,303 @@ export const GetOrderResponse = zod.object({
   "shipping_postal_code": zod.string().optional(),
   "shipping_country": zod.string().optional(),
   "created_at": zod.string()
+})
+
+
+/**
+ * @summary Get order tracking timeline
+ */
+export const GetOrderTrackingParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetOrderTrackingResponse = zod.object({
+  "order_id": zod.number(),
+  "status": zod.string(),
+  "tracking_number": zod.string().nullish(),
+  "estimated_delivery": zod.string().nullish(),
+  "steps": zod.array(zod.object({
+  "key": zod.string().optional(),
+  "label": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "completed": zod.boolean().optional(),
+  "active": zod.boolean().optional(),
+  "date": zod.string().nullish()
+}))
+})
+
+
+/**
+ * @summary Get wishlist items for a session
+ */
+export const GetWishlistQueryParams = zod.object({
+  "session_id": zod.coerce.string()
+})
+
+export const GetWishlistResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
+  "category_id": zod.number().nullish(),
+  "category": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "description": zod.string().optional(),
+  "image_url": zod.string().optional(),
+  "product_count": zod.number().optional()
+}).optional(),
+  "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
+  "stock": zod.number(),
+  "featured": zod.boolean().optional(),
+  "rating": zod.number().optional(),
+  "review_count": zod.number().optional(),
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
+})
+export const GetWishlistResponse = zod.array(GetWishlistResponseItem)
+
+
+/**
+ * @summary Add a product to wishlist
+ */
+export const AddToWishlistBody = zod.object({
+  "session_id": zod.string(),
+  "product_id": zod.number()
+})
+
+export const AddToWishlistResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
+  "category_id": zod.number().nullish(),
+  "category": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "description": zod.string().optional(),
+  "image_url": zod.string().optional(),
+  "product_count": zod.number().optional()
+}).optional(),
+  "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
+  "stock": zod.number(),
+  "featured": zod.boolean().optional(),
+  "rating": zod.number().optional(),
+  "review_count": zod.number().optional(),
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
+})
+export const AddToWishlistResponse = zod.array(AddToWishlistResponseItem)
+
+
+/**
+ * @summary Remove a product from wishlist
+ */
+export const RemoveFromWishlistParams = zod.object({
+  "productId": zod.coerce.number()
+})
+
+export const RemoveFromWishlistQueryParams = zod.object({
+  "session_id": zod.coerce.string().optional()
+})
+
+export const RemoveFromWishlistResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
+  "category_id": zod.number().nullish(),
+  "category": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "description": zod.string().optional(),
+  "image_url": zod.string().optional(),
+  "product_count": zod.number().optional()
+}).optional(),
+  "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
+  "stock": zod.number(),
+  "featured": zod.boolean().optional(),
+  "rating": zod.number().optional(),
+  "review_count": zod.number().optional(),
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
+})
+export const RemoveFromWishlistResponse = zod.array(RemoveFromWishlistResponseItem)
+
+
+/**
+ * @summary Get active flash deals
+ */
+export const ListDealsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
+  "category_id": zod.number().nullish(),
+  "category": zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "description": zod.string().optional(),
+  "image_url": zod.string().optional(),
+  "product_count": zod.number().optional()
+}).optional(),
+  "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
+  "stock": zod.number(),
+  "featured": zod.boolean().optional(),
+  "rating": zod.number().optional(),
+  "review_count": zod.number().optional(),
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
+}).and(zod.object({
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
+}))
+export const ListDealsResponse = zod.array(ListDealsResponseItem)
+
+
+/**
+ * @summary Get search autocomplete suggestions
+ */
+export const GetSearchSuggestionsQueryParams = zod.object({
+  "q": zod.coerce.string()
+})
+
+export const GetSearchSuggestionsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "image_url": zod.string().optional(),
+  "price": zod.number()
+})
+export const GetSearchSuggestionsResponse = zod.array(GetSearchSuggestionsResponseItem)
+
+
+/**
+ * @summary Validate a coupon code
+ */
+export const ValidateCouponBody = zod.object({
+  "code": zod.string(),
+  "subtotal": zod.number()
+})
+
+export const ValidateCouponResponse = zod.object({
+  "code": zod.string(),
+  "description": zod.string().optional(),
+  "discount_type": zod.string().optional(),
+  "discount_value": zod.number().optional(),
+  "discount": zod.number(),
+  "final_total": zod.number()
+})
+
+
+/**
+ * @summary Process payment for an order
+ */
+export const ProcessPaymentBody = zod.object({
+  "order_id": zod.number(),
+  "payment_method": zod.enum(['card', 'upi', 'netbanking', 'cod', 'wallet']),
+  "card_number": zod.string().optional(),
+  "expiry": zod.string().optional(),
+  "cvv": zod.string().optional(),
+  "name_on_card": zod.string().optional(),
+  "upi_id": zod.string().optional(),
+  "bank_code": zod.string().optional()
+})
+
+export const ProcessPaymentResponse = zod.object({
+  "success": zod.boolean(),
+  "reference": zod.string(),
+  "message": zod.string(),
+  "order": zod.object({
+  "id": zod.number(),
+  "payment_method": zod.string().optional(),
+  "payment_status": zod.string().optional(),
+  "tracking_number": zod.string().nullish(),
+  "estimated_delivery": zod.string().nullish(),
+  "discount": zod.number().optional(),
+  "coupon_code": zod.string().nullish(),
+  "tracking_steps": zod.array(zod.object({
+  "key": zod.string().optional(),
+  "label": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "completed": zod.boolean().optional(),
+  "active": zod.boolean().optional(),
+  "date": zod.string().nullish()
+})).optional(),
+  "_placeholder": zod.number().optional(),
+  "session_id": zod.string().optional(),
+  "status": zod.string(),
+  "total": zod.number(),
+  "items": zod.array(zod.object({
+  "id": zod.number(),
+  "product_id": zod.number(),
+  "product_name": zod.string(),
+  "product_image": zod.string().optional(),
+  "quantity": zod.number(),
+  "price": zod.number()
+})),
+  "shipping_name": zod.string().optional(),
+  "shipping_address": zod.string().optional(),
+  "shipping_city": zod.string().optional(),
+  "shipping_postal_code": zod.string().optional(),
+  "shipping_country": zod.string().optional(),
+  "created_at": zod.string()
+})
 })
 
 
@@ -646,6 +1127,21 @@ export const GetStoreSummaryResponse = zod.object({
   "total_revenue": zod.number(),
   "recent_orders": zod.array(zod.object({
   "id": zod.number(),
+  "payment_method": zod.string().optional(),
+  "payment_status": zod.string().optional(),
+  "tracking_number": zod.string().nullish(),
+  "estimated_delivery": zod.string().nullish(),
+  "discount": zod.number().optional(),
+  "coupon_code": zod.string().nullish(),
+  "tracking_steps": zod.array(zod.object({
+  "key": zod.string().optional(),
+  "label": zod.string().optional(),
+  "icon": zod.string().optional(),
+  "completed": zod.boolean().optional(),
+  "active": zod.boolean().optional(),
+  "date": zod.string().nullish()
+})).optional(),
+  "_placeholder": zod.number().optional(),
   "session_id": zod.string().optional(),
   "status": zod.string(),
   "total": zod.number(),
@@ -669,6 +1165,8 @@ export const GetStoreSummaryResponse = zod.object({
   "name": zod.string(),
   "description": zod.string().optional(),
   "price": zod.number(),
+  "original_price": zod.number().nullish(),
+  "discount_percent": zod.number().optional(),
   "category_id": zod.number().nullish(),
   "category": zod.object({
   "id": zod.number(),
@@ -679,11 +1177,22 @@ export const GetStoreSummaryResponse = zod.object({
   "product_count": zod.number().optional()
 }).optional(),
   "image_url": zod.string().optional(),
+  "images": zod.array(zod.string()).optional(),
   "stock": zod.number(),
-  "featured": zod.number().optional(),
+  "featured": zod.boolean().optional(),
   "rating": zod.number().optional(),
   "review_count": zod.number().optional(),
-  "created_at": zod.string().optional()
+  "brand": zod.string().optional(),
+  "sizes": zod.array(zod.string()).optional(),
+  "colors": zod.array(zod.string()).optional(),
+  "tags": zod.array(zod.string()).optional(),
+  "created_at": zod.string().optional(),
+  "deal": zod.object({
+  "id": zod.number().optional(),
+  "label": zod.string().optional(),
+  "badge": zod.string().optional(),
+  "ends_at": zod.string().optional()
+}).optional()
 }))
 })
 

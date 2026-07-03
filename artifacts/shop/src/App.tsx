@@ -12,6 +12,10 @@ import Checkout from '@/pages/Checkout';
 import Orders from '@/pages/Orders';
 import OrderDetail from '@/pages/OrderDetail';
 import Admin from '@/pages/Admin';
+import Wishlist from '@/pages/Wishlist';
+import Deals from '@/pages/Deals';
+
+import { SessionProvider } from '@/context/SessionContext';
 
 const queryClient = new QueryClient();
 
@@ -25,6 +29,8 @@ function Router() {
       <Route path="/checkout" component={Checkout} />
       <Route path="/orders" component={Orders} />
       <Route path="/orders/:id" component={OrderDetail} />
+      <Route path="/wishlist" component={Wishlist} />
+      <Route path="/deals" component={Deals} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
@@ -34,12 +40,14 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <SessionProvider>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </SessionProvider>
     </QueryClientProvider>
   );
 }

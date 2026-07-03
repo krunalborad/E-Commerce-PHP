@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Category } from './category';
+import type { Deal } from './deal';
 
 export interface Product {
   id: number;
@@ -13,12 +14,21 @@ export interface Product {
   description?: string;
   price: number;
   /** @nullable */
+  original_price?: number | null;
+  discount_percent?: number;
+  /** @nullable */
   category_id?: number | null;
   category?: Category;
   image_url?: string;
+  images?: string[];
   stock: number;
-  featured?: number;
+  featured?: boolean;
   rating?: number;
   review_count?: number;
+  brand?: string;
+  sizes?: string[];
+  colors?: string[];
+  tags?: string[];
   created_at?: string;
+  deal?: Deal;
 }
