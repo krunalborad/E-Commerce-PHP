@@ -2,8 +2,6 @@
 
 A modern production-style **Full Stack E-Commerce Web Application** built using **React + Vite** for the frontend and **PHP 8.3 + SQLite** for the backend. The application provides a complete online shopping experience including product browsing, shopping cart, wishlist, checkout, order management, flash deals, and an admin dashboard.
 
----
-
 # 🚀 Features
 
 ## 👤 Customer Features
@@ -24,8 +22,6 @@ A modern production-style **Full Stack E-Commerce Web Application** built using 
 - Order details
 - Newsletter subscription section
 
----
-
 ## 🛒 Shopping Features
 
 - Product Categories
@@ -42,8 +38,6 @@ A modern production-style **Full Stack E-Commerce Web Application** built using 
 - Price Calculation
 - Responsive Product Cards
 
----
-
 ## 🛠 Admin Dashboard
 
 - Dashboard Overview
@@ -54,8 +48,6 @@ A modern production-style **Full Stack E-Commerce Web Application** built using 
 - Top Selling Products
 - Inventory Information
 - Order Management
-
----
 
 # ⚙ Backend Features
 
@@ -74,8 +66,6 @@ A modern production-style **Full Stack E-Commerce Web Application** built using 
 - OpenAPI Specification
 - Typed API Client Generation
 
----
-
 # 🧰 Tech Stack
 
 ## Frontend
@@ -90,8 +80,6 @@ A modern production-style **Full Stack E-Commerce Web Application** built using 
 - shadcn/ui
 - Lucide React
 
----
-
 ## Backend
 
 - PHP 8.3
@@ -99,41 +87,12 @@ A modern production-style **Full Stack E-Commerce Web Application** built using 
 - PHP PDO
 - REST API
 
----
-
 ## API & Tooling
 
 - OpenAPI
 - Orval Code Generator
 - TypeScript
 - PNPM Workspace
-
----
-
-# 📂 Project Structure
-
-```
-E-commerce-PHP/
-
-├── artifacts/
-│   ├── shop/                # React Frontend
-│   └── api-server/          # PHP API Workflow
-│
-├── php-backend/
-│   ├── index.php            # Complete REST API
-│   └── data/
-│       └── shop.db          # SQLite Database
-│
-├── lib/
-│   ├── api-client-react/
-│   ├── api-spec/
-│   ├── api-zod/
-│   └── db/
-│
-└── package.json
-```
-
----
 
 # 🔌 REST API
 
@@ -192,8 +151,6 @@ GET /api/orders/:id
 GET /api/admin/summary
 ```
 
----
-
 # 🧪 Application Flow
 
 1. User visits homepage
@@ -208,8 +165,6 @@ GET /api/admin/summary
 10. View order history
 11. Admin monitors orders and sales
 
----
-
 # ▶️ Run Locally
 
 ## Clone Repository
@@ -220,15 +175,11 @@ git clone https://github.com/yourusername/LUXE-MARKET.git
 cd LUXE-MARKET
 ```
 
----
-
 ## Install Dependencies
 
 ```bash
 pnpm install
 ```
-
----
 
 ## Start PHP Backend
 
@@ -243,8 +194,6 @@ Backend:
 ```
 http://localhost:3001
 ```
-
----
 
 ## Start Frontend
 
@@ -262,8 +211,6 @@ Frontend:
 http://localhost:5173
 ```
 
----
-
 # 📦 Code Generation
 
 Whenever the OpenAPI specification changes:
@@ -271,8 +218,6 @@ Whenever the OpenAPI specification changes:
 ```bash
 pnpm --filter @workspace/api-spec run codegen
 ```
-
----
 
 # 🗄 Database
 
@@ -287,8 +232,6 @@ Database location:
 php-backend/data/shop.db
 ```
 
----
-
 # ✨ UI Highlights
 
 - Premium Hero Carousel
@@ -299,8 +242,6 @@ php-backend/data/shop.db
 - Wishlist Animation
 - Modern Dashboard
 - Mobile Friendly Design
-
----
 
 # 🧠 Learning Outcomes
 
@@ -317,8 +258,6 @@ php-backend/data/shop.db
 - Responsive UI Development
 - Frontend–Backend Integration
 
----
-
 # 🚀 Future Improvements
 
 - JWT Authentication
@@ -334,8 +273,6 @@ php-backend/data/shop.db
 - CI/CD Pipeline
 - PostgreSQL Support
 
----
-
 # 💡 Conclusion
 
 **LUXE MARKET** is a production-style full stack e-commerce application that demonstrates modern web development practices using **React, TypeScript, PHP, SQLite, REST APIs, OpenAPI, and React Query**.
@@ -343,17 +280,3 @@ php-backend/data/shop.db
 The project showcases complete shopping functionality including product browsing, wishlist, shopping cart, checkout, order management, flash deals, and an admin dashboard while following clean architecture and scalable development practices.
 
 This project reflects hands-on experience in building an end-to-end e-commerce platform with frontend–backend integration, API-driven architecture, responsive UI design, and real-world application development.
-
----
-
-# 🌐 Live Demo
-
-**Frontend:** https://your-vercel-link.vercel.app
-
----
-
-# 👨‍💻 Author
-
-**Krunal Borad**
-
-Full Stack Developer | React | TypeScript | PHP | REST API | SQLite | Tailwind CSS
