@@ -1,4 +1,4 @@
-# 🛒 LUXE MARKET — Premium Full Stack E-Commerce Platform
+# 🛒 NovaCart — Premium Full Stack E-Commerce Platform
 
 A modern production-style **Full Stack E-Commerce Web Application** built using **React + Vite** for the frontend and **PHP 8.3 + SQLite** for the backend. The application provides a complete online shopping experience including product browsing, shopping cart, wishlist, checkout, order management, flash deals, and an admin dashboard.
 
